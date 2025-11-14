@@ -35,14 +35,19 @@ export default function SecretSanta() {
   }, []);
 
   // Save to localStorage whenever participants or assignments change
+  // Always persist the current state to keep localStorage in sync with UI
   useEffect(() => {
-    if (participants.length > 0) {
+    if (participants.length === 0) {
+      localStorage.removeItem("secretSantaParticipants");
+    } else {
       localStorage.setItem("secretSantaParticipants", JSON.stringify(participants));
     }
   }, [participants]);
 
   useEffect(() => {
-    if (assignments.length > 0) {
+    if (assignments.length === 0) {
+      localStorage.removeItem("secretSantaAssignments");
+    } else {
       localStorage.setItem("secretSantaAssignments", JSON.stringify(assignments));
     }
   }, [assignments]);
